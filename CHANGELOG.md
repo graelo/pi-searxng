@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Configuration now lives under `.pi/extension-config/` (project) and
   `<agent-dir>/extension-config/` (global), with nested or flat JSON/JSONC
   filenames. Legacy `extensions/` config files are no longer read.
+- Refresh development dependencies: `@earendil-works/pi-coding-agent` and
+  `@earendil-works/pi-tui` to `^1.12.0`, `@types/node` to `^24.19.5`, `tsx` to
+  `^4.23.18`, and `typebox` to `^1.4.13`.
 
 ## [1.6.0] - 2026-10-15
 
