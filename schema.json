@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/graelo/pi-searxng/main/schema.json",
+  "title": "pi-searxng configuration",
+  "description": "Configuration for the pi-searxng Pi extension. All properties are optional; omitted values use the extension defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "URI of the JSON Schema used to validate this configuration file.",
+      "type": "string"
+    },
+    "searxngUrl": {
+      "description": "Base URL of the SearXNG instance. The SEARXNG_URL environment variable can override the built-in default.",
+      "type": "string",
+      "default": "http://localhost:8080"
+    },
+    "timeoutMs": {
+      "description": "HTTP request timeout in milliseconds.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 30000
+    },
+    "maxResults": {
+      "description": "Maximum number of results returned per search.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 10
+    },
+    "cacheFreshnessMs": {
+      "description": "How long cached search results remain fresh before searching again.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 900000
+    },
+    "cacheTtlMs": {
+      "description": "Maximum time a cache entry remains unused before being removed.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 86400000
+    },
+    "cacheMaxSize": {
+      "description": "Maximum number of cache entries before least-recently-used eviction.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 200
+    },
+    "safesearch": {
+      "description": "Content filtering level.",
+      "type": "string",
+      "enum": ["off", "moderate", "strict"],
+      "default": "off"
+    },
+    "engines": {
+      "description": "Engine names available on the SearXNG instance, used to validate the engines parameter of web_search. This never restricts searches by itself.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "default": []
+    }
+  }
+}

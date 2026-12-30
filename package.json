@@ -5,7 +5,8 @@
   "type": "module",
   "main": "src/index.ts",
   "files": [
-    "src"
+    "src",
+    "schema.json"
   ],
   "scripts": {
     "check": "tsc --noEmit",

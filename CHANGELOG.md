@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Add `schema.json` for editor completion and validation of extension
+  configuration.
+
 ### Changed
 - **Shared config dependency** — updated `@graelo/pi-ext-config` to `^0.3.0`.
   Configuration now lives under `.pi/extension-config/` (project) and

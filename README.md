@@ -77,8 +77,12 @@ The winning file replaces lower-priority files rather than overriding individual
 fields, so it should list every setting you want: anything it omits falls back to the
 built-in defaults, not to another config file.
 
+Include only the settings you want to override; omitted settings use the defaults
+below. The optional `$schema` property enables editor completion and validation:
+
 ```jsonc
 {
+  "$schema": "https://raw.githubusercontent.com/graelo/pi-searxng/main/schema.json",
   "searxngUrl": "http://localhost:8080",
   "timeoutMs": 30000,
   "maxResults": 10,
@@ -89,6 +93,7 @@ built-in defaults, not to another config file.
 
 | Field | Type | Default | Description |
 |---|---|---|---|
+| `$schema` | string | — | Optional schema URI for editor validation; ignored at runtime |
 | `searxngUrl` | string | `http://localhost:8080` | URL of the SearXNG instance (can also be set via `SEARXNG_URL` env var) |
 | `timeoutMs` | number | `30000` | HTTP request timeout in milliseconds |
 | `maxResults` | number | `10` | Maximum number of results returned per search |
@@ -100,6 +105,12 @@ Or use an environment variable:
 ```bash
 export SEARXNG_URL=http://localhost:8080
 ```
+
+### JSON Schema
+
+The repository includes [`schema.json`](schema.json) for editor completion and
+validation. The `$schema` property in the example above points to the version on
+`main`; the extension ignores this property at runtime.
 
 ## Tools
 
