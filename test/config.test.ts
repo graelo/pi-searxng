@@ -30,11 +30,11 @@ async function createConfigFixture(): Promise<{
     mkdir(join(root, ".git")),
     mkdir(cwd, { recursive: true }),
     writeConfig(
-      join(root, ".pi", "extensions", extensionId, "config.json"),
+      join(root, ".pi", "extension-config", extensionId, "config.json"),
       3,
     ),
     writeConfig(
-      join(agentDir, "extensions", extensionId, "config.json"),
+      join(agentDir, "extension-config", extensionId, "config.json"),
       20,
     ),
   ]);
@@ -78,7 +78,7 @@ test("a valid engines list is passed through unchanged", async () => {
   const agentDir = join(root, "agent");
   try {
     await writeRawConfig(
-      join(agentDir, "extensions", extensionId, "config.json"),
+      join(agentDir, "extension-config", extensionId, "config.json"),
       { engines: ["exa", "duckduckgo", "wikipedia"] },
     );
 
@@ -94,12 +94,31 @@ test("a valid engines list is passed through unchanged", async () => {
   }
 });
 
+test("a flat global config file supports JSONC syntax", async () => {
+  const root = await mkdtemp(join(tmpdir(), "pi-searxng-config-"));
+  const agentDir = join(root, "agent");
+  try {
+    const path = join(agentDir, "extension-config", `${extensionId}.json`);
+    await mkdir(join(path, ".."), { recursive: true });
+    await writeFile(
+      path,
+      '{ // JSONC comments and trailing commas are accepted.\n"maxResults": 7,\n}',
+    );
+
+    const loaded = loadConfig({ cwd: root, agentDir });
+
+    assert.equal(loaded.config.maxResults, 7);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("an invalid engines value falls back to defaults with a diagnostic", async () => {
   const root = await mkdtemp(join(tmpdir(), "pi-searxng-config-"));
   const agentDir = join(root, "agent");
   try {
     await writeRawConfig(
-      join(agentDir, "extensions", extensionId, "config.json"),
+      join(agentDir, "extension-config", extensionId, "config.json"),
       { engines: "exa" },
     );
 
