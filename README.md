@@ -52,16 +52,32 @@ There is no build step — Pi loads `src/index.ts` directly, so `npm run check`
 
 ## Configuration
 
-Create a config file at one of these locations (checked in order — the first one that exists is the only one read):
+Configuration is resolved by
+[`@graelo/pi-ext-config@^0.3.0`](https://www.npmjs.com/package/@graelo/pi-ext-config).
+Project candidates under `<repo-root>/.pi/extension-config/` are checked before
+global candidates under `<agent-dir>/extension-config/`. Within each tier, these
+paths are checked in order (the first readable file wins):
 
-1. `<repo-root>/.pi/extensions/pi-searxng/config.json` — project-local, considered only after Pi has started a session and `ctx.isProjectTrusted()` is true. The repository root is found by walking up from the session directory to the nearest `.git`.
-2. `~/.pi/agent/extensions/pi-searxng/config.json` — global, always available, including for untrusted projects. Before `session_start`, the extension uses built-in defaults until a session-specific configuration can be resolved.
+1. `pi-searxng/config.jsonc`
+2. `pi-searxng/config.json`
+3. `pi-searxng.jsonc`
+4. `pi-searxng.json`
 
-A project-local file replaces the global one entirely rather than overriding individual
+Both `.jsonc` and `.json` files accept JSONC comments and trailing commas. The old
+`.pi/extensions/pi-searxng/config.json` and
+`<agent-dir>/extensions/pi-searxng/config.json` locations are no longer read; move
+existing files to one of the new locations.
+
+Project-tier configuration is considered only after Pi has started a session and
+`ctx.isProjectTrusted()` returns `true`. Global configuration remains available for
+untrusted projects. The repository root is found by walking up from the session
+directory to the nearest `.git` marker.
+
+The winning file replaces lower-priority files rather than overriding individual
 fields, so it should list every setting you want: anything it omits falls back to the
-built-in defaults, not to your global config.
+built-in defaults, not to another config file.
 
-```json
+```jsonc
 {
   "searxngUrl": "http://localhost:8080",
   "timeoutMs": 30000,

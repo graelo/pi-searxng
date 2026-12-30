@@ -87,8 +87,8 @@ function validate(config: Config): void {
 }
 
 /**
- * Load `config.json` from the project tier when the project is trusted, or else
- * from the global tier.
+ * Load the highest-priority readable config file from the project tier when the
+ * project is trusted, or else from the global tier.
  *
  * `first-match` because this config is flat and its keys travel together: a project
  * file is a deliberate, complete statement, and there's never any doubt which file
