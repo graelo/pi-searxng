@@ -7,15 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
 ### Added
 - Add `schema.json` for editor completion and validation of extension
   configuration.
 
 ### Changed
-- **Shared config dependency** — updated `@graelo/pi-ext-config` to `^0.3.0`.
-  Configuration now lives under `.pi/extension-config/` (project) and
-  `<agent-dir>/extension-config/` (global), with nested or flat JSON/JSONC
-  filenames. Legacy `extensions/` config files are no longer read.
+- **Breaking: configuration location** — updated `@graelo/pi-ext-config` to
+  `^0.3.0`. Configuration now lives under `<repo-root>/.pi/extension-config/`
+  (project) and `<agent-dir>/extension-config/` (global), with nested or flat
+  JSON/JSONC filenames. Legacy `extensions/` config files are no longer read;
+  move existing configuration to a new location.
 - Refresh development dependencies: `@earendil-works/pi-coding-agent` and
   `@earendil-works/pi-tui` to `^1.12.0`, `@types/node` to `^24.19.5`, `tsx` to
   `^4.23.18`, and `typebox` to `^1.4.13`.
